@@ -1,0 +1,18 @@
+[Unit]
+Description=Intraday Stock Pattern Alert Scanner
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust these two paths to match where you clone the repo and your user account
+WorkingDirectory=/home/USERNAME/stock-pattern-alert-intraday
+ExecStart=/usr/bin/python3 /home/USERNAME/stock-pattern-alert-intraday/main_loop.py
+Restart=always
+RestartSec=15
+# Load DISCORD_WEBHOOK_URL from an env file (see README step 4)
+EnvironmentFile=/home/USERNAME/stock-pattern-alert-intraday/.env
+User=USERNAME
+
+[Install]
+WantedBy=multi-user.target
